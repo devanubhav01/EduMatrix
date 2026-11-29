@@ -35,6 +35,10 @@ const books = require("./utils/bookData");
 
 const bookRoutes = require("./routes/bookRoutes");
 
+// IMPORT CUSTOM ERROR CLASS
+
+const AppError = require("./utils/AppError");
+
 
 // CREATE DATA FOLDER PATH
 
