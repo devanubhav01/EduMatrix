@@ -17,6 +17,10 @@ const connectDB = require("./config/db");
 const express = require("express");
 const morgan = require("morgan");  // IMPORT MORGAN
 
+// IMPORT CORS
+
+const cors = require("cors");
+
 // CREATE EXPRESS APPLICATION
 
 const app = express();
