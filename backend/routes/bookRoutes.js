@@ -9,6 +9,17 @@ const mongoose = require("mongoose");
 
 const router = express.Router();
 
+// MIDDLEWARE 1 - REQUEST LOGGER
+
+function requestLogger(req, res, next) {
+
+    console.log(
+        `${req.method} ${req.originalUrl}`
+    );
+
+    next();
+
+}
 
 // IMPORT BOOK MODEL
 
