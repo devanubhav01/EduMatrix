@@ -222,7 +222,7 @@ router.post("/", validateBook, async (req, res, next) => {
 
 // UPDATE EXISTING BOOK
 
-router.put("/:id", async function (req, res, next) {
+router.put("/:id", validateBook, async function (req, res, next) {
 
     try {
 
