@@ -90,9 +90,15 @@ router.get("/", async function (req, res, next) {
 
             success: true,
 
-            totalBooks: books.length,
+            message: "Books fetched successfully",
 
-            books: books
+            data: {
+
+                totalBooks: books.length,
+
+                books: books
+
+            }
 
         });
 
