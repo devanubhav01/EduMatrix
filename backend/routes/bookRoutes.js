@@ -280,7 +280,7 @@ router.post("/", async function (req, res) {
 
 // UPDATE EXISTING BOOK
 
-router.put("/:id", async function (req, res) {
+router.put("/:id", async function (req, res,next) {
 
     try {
 
