@@ -149,9 +149,20 @@ router.get("/:id", async function (req, res, next) {
         }
 
         // SEND BOOK DETAILS
+        // SEND STANDARD SUCCESS RESPONSE
+
         res.status(200).json({
+
             success: true,
-            book: book
+
+            message: "Book fetched successfully",
+
+            data: {
+
+                book: book
+
+            }
+
         });
 
     }
