@@ -383,13 +383,19 @@ router.delete("/:id", async function (req, res, next) {
 
         // SEND RESPONSE
 
+        // SEND STANDARD SUCCESS RESPONSE
+
         res.status(200).json({
 
             success: true,
 
-            message: "Book deleted successfully!",
+            message: "Book deleted successfully",
 
-            book: deletedBook
+            data: {
+
+                book: deletedBook
+
+            }
 
         });
 
