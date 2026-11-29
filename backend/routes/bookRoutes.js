@@ -59,7 +59,7 @@ router.get("/", async function (req, res,next) {
 
     catch (error) {
 
-        handleMongooseError(
+        forwardError(
             error,
             res,
             "Error fetching books"
