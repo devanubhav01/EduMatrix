@@ -128,6 +128,62 @@ app.use(function (req, res) {
 
 });
 
+// CENTRALIZED ERROR HANDLING MIDDLEWARE
+
+app.use(function (err, req, res, next) {
+
+    // HANDLE MONGOOSE VALIDATION ERROR
+
+    if (err.name === "ValidationError") {
+
+        const errors = Object.values(err.errors).map(function (error) {
+
+            return {
+                field: error.path,
+                message: error.message
+            };
+
+        });
+
+        return res.status(400).json({
+
+            success: false,
+            message: "Validation failed",
+            errors: errors
+
+        });
+
+    }
+
+
+    // HANDLE MONGOOSE CAST ERROR
+
+    if (err.name === "CastError") {
+
+        return res.status(400).json({
+
+            success: false,
+            message: "Invalid data format",
+            field: err.path
+
+        });
+
+    }
+
+
+    // HANDLE UNEXPECTED ERRORS
+
+    console.error("Centralized Error Handler:", err);
+
+    return res.status(500).json({
+
+        success: false,
+        message: err.operation || "Internal server error"
+
+    });
+
+});
+
 // START SERVER AFTER DATABASE CONNECTION
 
 async function startServer() {
