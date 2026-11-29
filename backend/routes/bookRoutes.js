@@ -25,6 +25,9 @@ function requestLogger(req, res, next) {
 
 function requestTimeTracker(req, res, next) {
 
+    console.log("Middleware 2: Request Time Tracker");
+
+
     req.requestTime = new Date();
 
     next();
