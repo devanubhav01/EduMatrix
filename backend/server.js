@@ -129,7 +129,9 @@ app.use(morgan("dev"));
 // HELMET MIDDLEWARE
 app.use(helmet());
 
+// COMPRESSION MIDDLEWARE
 
+app.use(compression());
 
 // BUILT-IN MIDDLEWARE - SERVE STATIC FILES
 
