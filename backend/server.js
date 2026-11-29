@@ -107,6 +107,12 @@ app.use(express.json());
 
 app.use(express.urlencoded({ extended: true }));
 
+// THIRD-PARTY MIDDLEWARE - CORS
+
+app.use(cors({
+    origin: "http://localhost:5173"
+}));
+
 // CUSTOM MIDDLEWARE
 
 // THIRD-PARTY MIDDLEWARE - MORGAN
