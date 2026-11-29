@@ -105,13 +105,9 @@ app.use(express.urlencoded({ extended: true }));
 
 // CUSTOM MIDDLEWARE
 
-app.use(function (req, res, next) {
+// THIRD-PARTY MIDDLEWARE - MORGAN
 
-    console.log(`${req.method} ${req.url}`);
-
-    next();
-
-});
+app.use(morgan("dev"));
 
 // BUILT-IN MIDDLEWARE - SERVE STATIC FILES
 
