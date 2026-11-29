@@ -123,11 +123,7 @@ app.get("/", function (req, res) {
 
 // TEMPORARY ROUTE TO TEST CUSTOM ERROR
 
-app.get("/test-custom-error", function (req, res, next) {
 
-    next(new AppError("Book not found", 404));
-
-});
 
 // TEMPORARY ROUTE TO TEST UNEXPECTED ERROR
 
