@@ -269,7 +269,7 @@ router.post("/", async function (req, res,next) {
 
         forwardError(
             error,
-            res,
+            next,
             "Error adding book"
         );
 
