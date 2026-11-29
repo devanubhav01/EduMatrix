@@ -164,7 +164,60 @@ router.get("/:id", async function (req, res, next) {
 
 // ADD NEW BOOK TO DATABASE
 
+router.post("/", validateBook, async (req, res) => {
 
+    try {
+
+        // GET BOOK DETAILS
+
+        const {
+            title,
+            author,
+            price,
+            category,
+            duration
+        } = req.body;
+
+
+        // CREATE NEW BOOK
+
+        const newBook = new Book({
+
+            title,
+            author,
+            price,
+            category,
+            duration
+
+        });
+
+
+        // SAVE BOOK IN DATABASE
+
+        const savedBook = await newBook.save();
+
+
+        // SEND SUCCESS RESPONSE
+
+        res.status(201).json({
+
+            success: true,
+
+            message: "Book added successfully",
+
+            book: savedBook
+
+        });
+
+    }
+
+    catch (error) {
+
+        forwardError(error, next, "Error adding book");
+
+    }
+
+});
 
 
 // UPDATE EXISTING BOOK
