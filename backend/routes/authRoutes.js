@@ -416,7 +416,7 @@ router.post("/login", validateLogin, async (req, res, next) => {
             process.env.JWT_SECRET,
 
             {
-                expiresIn: "1d"
+                expiresIn: "10s"
             }
 
         );
