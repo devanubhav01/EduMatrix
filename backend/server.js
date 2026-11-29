@@ -119,13 +119,6 @@ app.get("/", function (req, res) {
 
 // TEMPORARY ROUTE TO TEST UNEXPECTED ERROR
 
-app.get("/test-error", function (req, res, next) {
-
-    const error = new Error("This is a test error");
-
-    next(error);
-
-});
 
 // HANDLE INVALID API ROUTES
 
