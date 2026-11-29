@@ -71,7 +71,7 @@ router.get("/", async function (req, res,next) {
 
 // GET SINGLE BOOK BY ID
 
-router.get("/:id", async function (req, res) {
+router.get("/:id", async function (req, res,next) {
 
     try {
 
