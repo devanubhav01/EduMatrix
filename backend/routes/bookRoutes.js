@@ -13,6 +13,8 @@ const router = express.Router();
 
 function requestLogger(req, res, next) {
 
+    console.log("Middleware 1: Request Logger");
+
     console.log(
         `${req.method} ${req.originalUrl}`
     );
