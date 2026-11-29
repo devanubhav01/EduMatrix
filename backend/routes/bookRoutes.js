@@ -34,7 +34,7 @@ function forwardError(error, next, operation) {
 
 // GET ALL BOOKS FROM DATABASE
 
-router.get("/", async function (req, res) {
+router.get("/", async function (req, res,next) {
 
     try {
 
