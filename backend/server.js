@@ -131,7 +131,9 @@ app.use(helmet());
 
 // COMPRESSION MIDDLEWARE
 
-app.use(compression());
+app.use(compression({
+    threshold: 0
+}));
 
 // BUILT-IN MIDDLEWARE - SERVE STATIC FILES
 
