@@ -21,6 +21,9 @@ const morgan = require("morgan");  // IMPORT MORGAN
 
 const cors = require("cors");
 
+// IMPORT HELMET
+const helmet = require("helmet");
+
 // CREATE EXPRESS APPLICATION
 
 const app = express();
