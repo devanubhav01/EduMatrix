@@ -145,6 +145,101 @@ function validateSignup(req, res, next) {
 
 }
 
+// LOGIN REQUEST VALIDATION MIDDLEWARE
+
+function validateLogin(req, res, next) {
+
+    // CHECK REQUEST BODY
+
+    if (
+        !req.body ||
+        typeof req.body !== "object" ||
+        Array.isArray(req.body)
+    ) {
+
+        return res.status(400).json({
+
+            success: false,
+
+            message: "Invalid request body"
+
+        });
+
+    }
+
+
+    // GET LOGIN DETAILS
+
+    const { email, password } = req.body;
+
+
+    // CREATE VALIDATION ERRORS ARRAY
+
+    const errors = [];
+
+
+    // CHECK EMAIL
+
+    if (
+        typeof email !== "string" ||
+        email.trim() === ""
+    ) {
+
+        errors.push("Email is required");
+
+    }
+
+
+    // CHECK PASSWORD
+
+    if (
+        typeof password !== "string" ||
+        password.length === 0
+    ) {
+
+        errors.push("Password is required");
+
+    }
+
+
+    // CHECK EMAIL FORMAT
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+    if (
+        typeof email === "string" &&
+        email.trim() !== "" &&
+        !emailRegex.test(email.trim())
+    ) {
+
+        errors.push("Please provide a valid email address");
+
+    }
+
+
+    // RETURN VALIDATION ERRORS
+
+    if (errors.length > 0) {
+
+        return res.status(400).json({
+
+            success: false,
+
+            message: "Login validation failed",
+
+            errors: errors
+
+        });
+
+    }
+
+
+    // MOVE TO NEXT MIDDLEWARE
+
+    next();
+
+}
 
 // CHECK DUPLICATE EMAIL MIDDLEWARE
 
