@@ -313,9 +313,11 @@ router.put("/:id", validateBook, async function (req, res, next) {
 
             success: true,
 
-            message: "Book updated successfully!",
+            message: "Book updated successfully",
 
-            book: updatedBook
+            data: {
+                book: updatedBook
+            }
 
         });
 
