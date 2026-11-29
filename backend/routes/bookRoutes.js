@@ -211,7 +211,11 @@ router.post("/", validateBook, async (req, res, next) => {
 
             message: "Book added successfully",
 
-            book: savedBook
+            data: {
+
+                book: savedBook
+
+            }
 
         });
 
