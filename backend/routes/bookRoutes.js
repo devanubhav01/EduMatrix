@@ -373,7 +373,7 @@ router.put("/:id", async function (req, res,next) {
 
         forwardError(
             error,
-            res,
+            next,
             "Error updating book"
         );
 
