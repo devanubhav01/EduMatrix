@@ -14,7 +14,23 @@ const router = express.Router();
 
 const Book = require("../models/Book");
 
+// FORWARD API ERRORS TO CENTRALIZED ERROR HANDLER
 
+function forwardError(error, next, operation) {
+
+    // LOG ERROR FOR DEVELOPER
+
+    console.error(error);
+
+    // ATTACH OPERATION INFORMATION
+
+    error.operation = operation;
+
+    // FORWARD ERROR TO EXPRESS ERROR MIDDLEWARE
+
+    next(error);
+
+}
 
 // GET ALL BOOKS FROM DATABASE
 
