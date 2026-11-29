@@ -47,6 +47,8 @@ const books = require("./utils/bookData");
 
 const bookRoutes = require("./routes/bookRoutes");
 
+const authRoutes = require("./routes/authRoutes");
+
 // IMPORT CUSTOM ERROR CLASS
 
 const AppError = require("./utils/AppError");
