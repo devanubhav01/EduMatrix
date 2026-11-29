@@ -61,7 +61,7 @@ router.get("/", async function (req, res,next) {
 
         forwardError(
             error,
-            res,
+            next,
             "Error fetching books"
         );
 
