@@ -110,7 +110,7 @@ router.get("/:id", async function (req, res) {
     }
     catch (error) {
 
-        (
+        forwardError(
             error,
             res,
             "Error fetching book"
