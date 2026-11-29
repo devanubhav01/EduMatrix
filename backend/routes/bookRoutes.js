@@ -31,6 +31,12 @@ function requestTimeTracker(req, res, next) {
 
 }
 
+// REGISTER ROUTER-LEVEL MIDDLEWARE
+
+router.use(requestLogger);
+
+router.use(requestTimeTracker);
+
 // IMPORT BOOK MODEL
 
 const Book = require("../models/Book");
