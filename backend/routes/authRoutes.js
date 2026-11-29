@@ -198,22 +198,53 @@ async function checkDuplicateEmail(req, res, next) {
 
 // SIGNUP API ROUTE
 
-router.post(
-    "/signup",
-    validateSignup,
-    checkDuplicateEmail,
-    function (req, res) {
+router.post("/signup", validateSignup, checkDuplicateEmail, async (req, res, next) => {
 
-        res.status(200).json({
+    try {
 
-            success: true,
+        // Extract user details
+        const { name, email, password } = req.body;
 
-            message: "Signup validation successful"
+        // Hash password
+        const hashedPassword = await bcrypt.hash(password, 12);
 
+        // Create new user
+        const newUser = new User({
+            name,
+            email,
+            password: hashedPassword
         });
 
+        // Save user in MongoDB
+        await newUser.save();
+
+        // Send success response
+        res.status(201).json({
+            success: true,
+            message: "User registered successfully",
+            data: {
+                user: {
+                    id: newUser._id,
+                    name: newUser.name,
+                    email: newUser.email
+                }
+            }
+        });
+
+    } catch (error) {
+
+        // Handle duplicate email race condition
+        if (error.code === 11000) {
+            return res.status(409).json({
+                success: false,
+                message: "Email already registered"
+            });
+        }
+
+        next(error);
     }
-);
+
+});
 
 
 // EXPORT ROUTER
