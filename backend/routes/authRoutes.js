@@ -405,6 +405,21 @@ router.post("/login", validateLogin, async (req, res, next) => {
 
         }
 
+        // GENERATE JWT TOKEN
+
+        const token = jwt.sign(
+
+            {
+                id: user._id
+            },
+
+            process.env.JWT_SECRET,
+
+            {
+                expiresIn: "1d"
+            }
+
+        );
 
         // SEND LOGIN SUCCESS RESPONSE
 
