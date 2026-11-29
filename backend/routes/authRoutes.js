@@ -3,6 +3,11 @@
 const express = require("express");
 
 
+// IMPORT USER MODEL
+
+const User = require("../models/User");
+
+
 // CREATE ROUTER
 
 const router = express.Router();
@@ -138,19 +143,76 @@ function validateSignup(req, res, next) {
 
 }
 
+
+// CHECK DUPLICATE EMAIL MIDDLEWARE
+
+async function checkDuplicateEmail(req, res, next) {
+
+    try {
+
+        // NORMALIZE EMAIL
+
+        const email = req.body.email.trim().toLowerCase();
+
+
+        // CHECK EMAIL IN DATABASE
+
+        const existingUser = await User.findOne({
+
+            email: email
+
+        });
+
+
+        // CHECK IF USER ALREADY EXISTS
+
+        if (existingUser) {
+
+            return res.status(409).json({
+
+                success: false,
+
+                message: "Email is already registered"
+
+            });
+
+        }
+
+
+        // MOVE TO NEXT MIDDLEWARE
+
+        next();
+
+    }
+
+    catch (error) {
+
+        next(error);
+
+    }
+
+}
+
+
 // SIGNUP API ROUTE
 
-router.post("/signup", validateSignup, function (req, res) {
+router.post(
+    "/signup",
+    validateSignup,
+    checkDuplicateEmail,
+    function (req, res) {
 
-    res.status(200).json({
+        res.status(200).json({
 
-        success: true,
+            success: true,
 
-        message: "Signup validation successful"
+            message: "Signup validation successful"
 
-    });
+        });
 
-});
+    }
+);
+
 
 // EXPORT ROUTER
 
