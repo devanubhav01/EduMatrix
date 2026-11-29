@@ -267,7 +267,7 @@ router.post("/", async function (req, res) {
 
     catch (error) {
 
-        handleMongooseError(
+        forwardError(
             error,
             res,
             "Error adding book"
