@@ -112,7 +112,9 @@ app.use(function (req, res, next) {
 
 });
 
+// BUILT-IN MIDDLEWARE - SERVE STATIC FILES
 
+app.use(express.static(require("path").join(__dirname, "public")));
 
 // CONNECT BOOK ROUTES
 
