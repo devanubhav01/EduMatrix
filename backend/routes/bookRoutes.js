@@ -67,8 +67,7 @@ router.get("/", async function (req, res,next) {
   
         // VERIFY REQUEST TIME FROM MIDDLEWARE
 
-        console.log("Request Time:", req.requestTime);
-
+       
         // FETCH ALL BOOKS
 
         const books = await Book.find();
