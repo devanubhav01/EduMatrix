@@ -164,7 +164,7 @@ router.get("/:id", async function (req, res, next) {
 
 // ADD NEW BOOK TO DATABASE
 
-router.post("/", validateBook, async (req, res) => {
+router.post("/", validateBook, async (req, res,next) => {
 
     try {
 
