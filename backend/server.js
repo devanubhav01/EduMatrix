@@ -98,6 +98,10 @@ const PORT = 3000;
 
 app.use(express.json());
 
+// BUILT-IN MIDDLEWARE - URL ENCODED DATA
+
+app.use(express.urlencoded({ extended: true }));
+
 // CUSTOM MIDDLEWARE
 
 app.use(function (req, res, next) {
