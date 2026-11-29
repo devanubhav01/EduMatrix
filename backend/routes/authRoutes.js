@@ -341,6 +341,100 @@ router.post("/signup", validateSignup, checkDuplicateEmail, async (req, res, nex
 
 });
 
+// LOGIN API ROUTE
+
+router.post("/login", validateLogin, async (req, res, next) => {
+
+    try {
+
+        // EXTRACT LOGIN DETAILS
+
+        const { email, password } = req.body;
+
+
+        // FIND USER IN DATABASE
+
+        const user = await User.findOne({
+
+            email: email.trim().toLowerCase()
+
+        });
+
+
+        // CHECK IF USER EXISTS
+
+        if (!user) {
+
+            return res.status(401).json({
+
+                success: false,
+
+                message: "Invalid email or password"
+
+            });
+
+        }
+
+
+        // VERIFY PASSWORD
+
+        const isMatch = await bcrypt.compare(
+
+            password,
+
+            user.password
+
+        );
+
+
+        // CHECK PASSWORD RESULT
+
+        if (!isMatch) {
+
+            return res.status(401).json({
+
+                success: false,
+
+                message: "Invalid email or password"
+
+            });
+
+        }
+
+
+        // SEND LOGIN SUCCESS RESPONSE
+
+        res.status(200).json({
+
+            success: true,
+
+            message: "Login successful",
+
+            data: {
+
+                user: {
+
+                    id: user._id,
+
+                    name: user.name,
+
+                    email: user.email
+
+                }
+
+            }
+
+        });
+
+    }
+
+    catch (error) {
+
+        next(error);
+
+    }
+
+});
 
 // EXPORT ROUTER
 
