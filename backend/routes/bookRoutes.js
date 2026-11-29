@@ -443,7 +443,7 @@ router.delete("/:id", async function (req, res) {
 
     catch (error) {
 
-        handleMongooseError(
+        forwardError(
             error,
             res,
             "Error deleting book"
