@@ -24,6 +24,10 @@ const cors = require("cors");
 // IMPORT HELMET
 const helmet = require("helmet");
 
+// IMPORT COMPRESSION
+
+const compression = require("compression");
+
 // CREATE EXPRESS APPLICATION
 
 const app = express();
