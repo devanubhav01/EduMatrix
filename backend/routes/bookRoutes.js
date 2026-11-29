@@ -21,6 +21,16 @@ function requestLogger(req, res, next) {
 
 }
 
+// MIDDLEWARE 2 - REQUEST TIME TRACKER
+
+function requestTimeTracker(req, res, next) {
+
+    req.requestTime = new Date();
+
+    next();
+
+}
+
 // IMPORT BOOK MODEL
 
 const Book = require("../models/Book");
