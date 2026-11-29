@@ -1,5 +1,9 @@
 const bcrypt = require("bcrypt");
 
+// IMPORT JWT
+
+const jwt = require("jsonwebtoken");
+
 // IMPORT EXPRESS
 
 const express = require("express");
