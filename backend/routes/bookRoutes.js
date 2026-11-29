@@ -59,6 +59,8 @@ router.get("/", async function (req, res,next) {
 
     try {
 
+        console.log("Request Time:", req.requestTime);
+        
         // FETCH ALL BOOKS
 
         const books = await Book.find();
