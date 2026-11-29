@@ -66,13 +66,13 @@ function forwardError(error, next, operation) {
 
 // GET ALL BOOKS FROM DATABASE
 
-router.get("/", async function (req, res,next) {
+router.get("/", async function (req, res, next) {
 
     try {
-  
+
         // VERIFY REQUEST TIME FROM MIDDLEWARE
 
-       
+
         // FETCH ALL BOOKS
 
         const books = await Book.find();
@@ -106,7 +106,7 @@ router.get("/", async function (req, res,next) {
 
 // GET SINGLE BOOK BY ID
 
-router.get("/:id", async function (req, res,next) {
+router.get("/:id", async function (req, res, next) {
 
     try {
 
@@ -158,7 +158,7 @@ router.get("/:id", async function (req, res,next) {
 
 // ADD NEW BOOK TO DATABASE
 
-router.post("/", async function (req, res,next) {
+router.post("/", async function (req, res, next) {
 
     try {
 
@@ -315,7 +315,7 @@ router.post("/", async function (req, res,next) {
 
 // UPDATE EXISTING BOOK
 
-router.put("/:id", async function (req, res,next) {
+router.put("/:id", async function (req, res, next) {
 
     try {
 
@@ -418,7 +418,7 @@ router.put("/:id", async function (req, res,next) {
 
 // DELETE BOOK FROM DATABASE
 
-router.delete("/:id", async function (req, res,next) {
+router.delete("/:id", async function (req, res, next) {
 
     try {
 
