@@ -383,7 +383,7 @@ router.put("/:id", async function (req, res) {
 
 // DELETE BOOK FROM DATABASE
 
-router.delete("/:id", async function (req, res) {
+router.delete("/:id", async function (req, res,next) {
 
     try {
 
