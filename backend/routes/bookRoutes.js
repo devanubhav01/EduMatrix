@@ -445,7 +445,7 @@ router.delete("/:id", async function (req, res,next) {
 
         forwardError(
             error,
-            res,
+            next,
             "Error deleting book"
         );
 
