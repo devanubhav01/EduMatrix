@@ -138,6 +138,19 @@ function validateSignup(req, res, next) {
 
 }
 
+// SIGNUP API ROUTE
+
+router.post("/signup", validateSignup, function (req, res) {
+
+    res.status(200).json({
+
+        success: true,
+
+        message: "Signup validation successful"
+
+    });
+
+});
 
 // EXPORT ROUTER
 
