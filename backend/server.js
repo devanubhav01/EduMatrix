@@ -15,6 +15,7 @@ const connectDB = require("./config/db");
 // IMPORT EXPRESS
 
 const express = require("express");
+const morgan = require("morgan");
 
 // CREATE EXPRESS APPLICATION
 
