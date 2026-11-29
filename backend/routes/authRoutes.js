@@ -1,3 +1,5 @@
+const bcrypt = require("bcrypt");
+
 // IMPORT EXPRESS
 
 const express = require("express");
