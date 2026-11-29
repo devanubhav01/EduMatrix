@@ -143,6 +143,9 @@ app.use(express.static(require("path").join(__dirname, "public")));
 
  app.use("/api/books", bookRoutes);
  
+// CONNECT AUTH ROUTES
+
+app.use("/api/auth", authRoutes);
 
 // HOME ROUTE
 
