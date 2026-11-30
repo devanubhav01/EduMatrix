@@ -43,7 +43,21 @@ function validateSignup(req, res, next) {
 
     }
 
-    
+    // PREVENT ROLE MANIPULATION
+
+    if (
+        Object.prototype.hasOwnProperty.call(req.body, "role")
+    ) {
+
+        return res.status(400).json({
+
+            success: false,
+
+            message: "Role cannot be assigned during signup"
+
+        });
+
+    }
 
     // GET USER DETAILS
 
