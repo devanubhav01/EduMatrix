@@ -149,6 +149,8 @@ app.use(express.static(require("path").join(__dirname, "public")));
 
 app.use("/api/auth", authRoutes);
 
+app.use("/api/users", userRoutes);
+
 // HOME ROUTE
 
 app.get("/", function (req, res) {
