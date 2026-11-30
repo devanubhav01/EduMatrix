@@ -365,7 +365,11 @@ router.put(
 
 // DELETE BOOK FROM DATABASE
 
-router.delete("/:id", async function (req, res, next) {
+router.delete(
+    "/:id",
+    authenticateToken,
+    authorizeAdmin,
+    async function (req, res, next) {
 
     try {
 
