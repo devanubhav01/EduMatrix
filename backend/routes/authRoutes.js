@@ -43,6 +43,7 @@ function validateSignup(req, res, next) {
 
     }
 
+    
 
     // GET USER DETAILS
 
