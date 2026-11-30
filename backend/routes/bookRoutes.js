@@ -255,7 +255,12 @@ router.post(
 
 // UPDATE EXISTING BOOK
 
-router.put("/:id", validateBook, async function (req, res, next) {
+router.put(
+    "/:id",
+    authenticateToken,
+    authorizeAdmin,
+    validateBook,
+    async function (req, res, next) {
 
     try {
 
