@@ -13,7 +13,6 @@ function validateBook(req, res, next) {
         return res.status(400).json({
 
             success: false,
-
             message: "Invalid request body"
 
         });
@@ -32,6 +31,28 @@ function validateBook(req, res, next) {
         "duration"
 
     ];
+
+
+    // CHECK UNAUTHORIZED FIELDS
+
+    const invalidFields = Object.keys(req.body).filter(
+
+        field => !requiredFields.includes(field)
+
+    );
+
+
+    if (invalidFields.length > 0) {
+
+        return res.status(400).json({
+
+            success: false,
+            message: "Invalid fields provided",
+            invalidFields: invalidFields
+
+        });
+
+    }
 
 
     // FIND MISSING FIELDS
@@ -64,14 +85,13 @@ function validateBook(req, res, next) {
         return res.status(400).json({
 
             success: false,
-
             message: "Required fields are missing",
-
             missingFields: missingFields
 
         });
 
     }
+
 
     // GET BOOK DETAILS
 
@@ -80,65 +100,80 @@ function validateBook(req, res, next) {
 
     // CHECK DATA TYPES
 
-    const invalidFields = [];
+    const invalidDataTypes = [];
 
 
     if (typeof title !== "string") {
 
-        invalidFields.push("title");
+        invalidDataTypes.push("title");
 
     }
 
     if (typeof author !== "string") {
 
-        invalidFields.push("author");
+        invalidDataTypes.push("author");
 
     }
 
     if (typeof price !== "number" || !Number.isFinite(price)) {
 
-        invalidFields.push("price");
+        invalidDataTypes.push("price");
 
     }
 
     if (typeof category !== "string") {
 
-        invalidFields.push("category");
+        invalidDataTypes.push("category");
 
     }
 
     if (typeof duration !== "number" || !Number.isFinite(duration)) {
 
-        invalidFields.push("duration");
+        invalidDataTypes.push("duration");
 
     }
 
 
-    // RETURN ERROR IF DATA TYPES ARE INVALID
+    // CHECK INVALID DATA TYPES
 
-    if (invalidFields.length > 0) {
+    if (invalidDataTypes.length > 0) {
 
         return res.status(400).json({
 
             success: false,
-
             message: "Invalid data types",
-
-            invalidFields: invalidFields
+            invalidFields: invalidDataTypes
 
         });
 
     }
 
 
-    // CHECK PRICE VALUE
+    // CHECK STRING VALUES
+
+    if (
+        title.trim().length === 0 ||
+        author.trim().length === 0 ||
+        category.trim().length === 0
+    ) {
+
+        return res.status(400).json({
+
+            success: false,
+            message: "Title, author and category cannot be empty"
+
+        });
+
+    }
+
+
+    // CHECK PRICE
 
     if (price < 0) {
 
         return res.status(400).json({
 
             success: false,
-
             message: "Price cannot be negative"
 
         });
@@ -146,19 +181,19 @@ function validateBook(req, res, next) {
     }
 
 
-    // CHECK DURATION VALUE
+    // CHECK DURATION
 
-    if (duration < 1) {
+    if (!Number.isInteger(duration) || duration < 1) {
 
         return res.status(400).json({
 
             success: false,
-
-            message: "Duration must be at least 1 day"
+            message: "Duration must be a positive integer"
 
         });
 
     }
+
 
     // MOVE TO NEXT MIDDLEWARE
 
