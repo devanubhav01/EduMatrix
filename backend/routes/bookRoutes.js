@@ -9,7 +9,14 @@ const express = require("express");
 // IMPORT MONGOOSE
 const mongoose = require("mongoose");
 
+// IMPORT AUTHENTICATION MIDDLEWARE
 
+const authenticateToken = require("../middleware/authMiddleware");
+
+
+// IMPORT ADMIN AUTHORIZATION MIDDLEWARE
+
+const authorizeAdmin = require("../middleware/adminMiddleware");
 
 // CREATE ROUTER
 
