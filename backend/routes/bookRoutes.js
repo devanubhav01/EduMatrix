@@ -1,6 +1,4 @@
-// IMPORT BOOK VALIDATION MIDDLEWARE
 
-const validateBook = require("../middleware/bookValidation");
 
 // IMPORT EXPRESS
 
