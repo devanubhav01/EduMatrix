@@ -461,6 +461,26 @@ router.post("/login", validateLogin, async (req, res, next) => {
 
 });
 
+// TEMPORARY AUTHENTICATION TEST ROUTE
+
+router.get("/test-protected", authenticateToken, (req, res) => {
+
+    res.status(200).json({
+
+        success: true,
+
+        message: "Authentication successful",
+
+        user: {
+
+            id: req.user.id
+
+        }
+
+    });
+
+});
+
 // EXPORT ROUTER
 
 module.exports = router;
