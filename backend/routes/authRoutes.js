@@ -1,3 +1,5 @@
+const authenticateToken = require("../middleware/authMiddleware");
+
 const bcrypt = require("bcrypt");
 
 // IMPORT JWT
