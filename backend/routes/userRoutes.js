@@ -223,6 +223,65 @@ router.put("/profile", authenticateToken, async (req, res, next) => {
 
 });
 
+// DELETE LOGGED-IN USER ACCOUNT API
+
+router.delete("/profile", authenticateToken, async (req, res, next) => {
+
+    try {
+
+        // FIND AND DELETE AUTHENTICATED USER
+
+        const deletedUser = await User.findByIdAndDelete(req.user.id);
+
+
+        // CHECK IF USER EXISTS
+
+        if (!deletedUser) {
+
+            return res.status(404).json({
+
+                success: false,
+
+                message: "User not found"
+
+            });
+
+        }
+
+
+        // SEND SUCCESS RESPONSE
+
+        res.status(200).json({
+
+            success: true,
+
+            message: "Account deleted successfully",
+
+            data: {
+
+                user: {
+
+                    id: deletedUser._id,
+
+                    name: deletedUser.name,
+
+                    email: deletedUser.email
+
+                }
+
+            }
+
+        });
+
+    }
+
+    catch (error) {
+
+        next(error);
+
+    }
+
+});
 
 // EXPORT ROUTER
 
