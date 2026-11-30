@@ -188,7 +188,12 @@ router.get("/:id", async function (req, res, next) {
 
 // ADD NEW BOOK TO DATABASE
 
-router.post("/", validateBook, async (req, res, next) => {
+router.post(
+    "/",
+    authenticateToken,
+    authorizeAdmin,
+    validateBook,
+    async (req, res, next) => {
 
     try {
 
