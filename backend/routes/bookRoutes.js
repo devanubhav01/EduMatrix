@@ -7,6 +7,10 @@ const express = require("express");
 // IMPORT MONGOOSE
 const mongoose = require("mongoose");
 
+// IMPORT BOOK VALIDATION MIDDLEWARE
+
+const validateBook = require("../middleware/bookValidation");
+
 // IMPORT AUTHENTICATION MIDDLEWARE
 
 const authenticateToken = require("../middleware/authMiddleware");
